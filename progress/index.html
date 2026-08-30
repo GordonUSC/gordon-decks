@@ -1,0 +1,137 @@
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>Tutorial Run</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@300;400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#0b1214; --panel:#111c1f; --panel2:#16242a; --edge:#22363c;
+  --ink:#e9f2f0; --dim:#8ba39f; --faint:#5d7370;
+  --live:#f0b64a; --done:#49cfa2; --queued:#2c4249; --track:#1b2c31;
+  --accent:#49cfa2;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font:16px/1.6 "IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  background-image:radial-gradient(90% 60% at 12% -10%,#163038 0%,transparent 58%),
+    radial-gradient(70% 50% at 100% 0%,#1a2b22 0%,transparent 55%)}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(18px,4vw,44px) 96px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;
+  border-bottom:1px solid var(--edge);padding-bottom:22px}
+h1{font-family:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;font-weight:800;
+  font-size:clamp(2rem,5vw,3.3rem);line-height:1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.stamp{font:500 12px/1.5 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--faint);text-align:right}
+.stamp b{color:var(--live);font-weight:500}
+.mission{margin:22px 0 0;max-width:66ch;color:var(--dim);text-wrap:pretty}
+.top{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(20px,3vw,42px);
+  align-items:center;margin:34px 0 40px}
+@media (max-width:760px){.top{grid-template-columns:1fr}}
+.ring{position:relative;width:220px;height:220px;margin:0 auto}
+.ringlabel{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ringlabel b{font-family:"Bricolage Grotesque",sans-serif;font-size:52px;font-weight:800;
+  line-height:1;font-variant-numeric:tabular-nums}
+.ringlabel i{font-style:normal;font-size:24px;color:var(--dim)}
+.ringlabel span{display:block;font:500 11px/1.5 "IBM Plex Mono",monospace;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--faint);margin-top:6px}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.tile{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:16px 18px}
+.tile b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:34px;font-weight:700;
+  line-height:1.05;font-variant-numeric:tabular-nums}
+.tile span{font:500 11px/1.5 "IBM Plex Mono",monospace;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--faint)}
+h2{font:600 12px/1.4 "IBM Plex Mono",monospace;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--accent);margin:44px 0 16px}
+ul{list-style:none;margin:0;padding:0}
+.phases{display:flex;flex-direction:column;gap:12px}
+.phase{background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:18px 20px}
+.phase.live{border-color:#4a3a1a;background:linear-gradient(180deg,#1b2118,var(--panel))}
+.phase.done{opacity:.72}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.pname{font-size:19px;font-weight:600}
+.chip{font:500 10px/1 "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;
+  padding:6px 10px;border-radius:999px;border:1px solid var(--edge);color:var(--dim);white-space:nowrap}
+.chip.done{color:var(--done);border-color:#1f5644}
+.chip.live{color:var(--live);border-color:#5b451c;background:#2a2113}
+.pdetail{margin:6px 0 14px;color:var(--dim);font-size:14.5px;max-width:80ch}
+.meter{height:10px;border-radius:6px;background:var(--track);overflow:hidden}
+.meter span{display:block;height:100%;border-radius:6px}
+.pfoot{display:flex;justify-content:space-between;margin-top:8px;
+  font:500 11px/1.5 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--faint);font-variant-numeric:tabular-nums}
+.ahead li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;padding:16px 0;
+  border-top:1px solid var(--edge)}
+.ahead .when{font:500 11px/1.7 "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent)}
+.ahead b{font-size:17px}
+.ahead p{margin:4px 0 0;color:var(--dim);font-size:14.5px;max-width:74ch}
+.notes{margin-top:34px;padding:18px 20px;border:1px dashed var(--edge);border-radius:14px}
+.notes li{color:var(--dim);font-size:14.5px;padding:3px 0}
+.notes li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;
+  background:var(--accent);margin-right:10px;vertical-align:middle}
+</style>
+<div class="wrap">
+<header>
+  <div><h1>Ninety More Styles</h1></div>
+  <div class="stamp">status<br><b>researching</b></div>
+</header>
+<p class="mission">Learn 90 more visual languages: 20 graphic designers, 25 3D artists, 20 anime directors, and 25 drawn from Gordon's own life. Apply each to information from decks we already made, in one deck he can tab through, plus an iPhone build.</p>
+<div class="top">
+  <div class="ring">
+  <svg viewBox="0 0 220 220" width="220" height="220" aria-label="overall 0 percent">
+    <circle cx="110" cy="110" r="96" fill="none" stroke="var(--track)" stroke-width="15"/>
+    <circle cx="110" cy="110" r="96" fill="none" stroke="var(--live)" stroke-width="15"
+      stroke-linecap="round" stroke-dasharray="603.2" stroke-dashoffset="603.2"
+      transform="rotate(-90 110 110)"/>
+  </svg>
+  <div class="ringlabel"><b>0<i>%</i></b><span>of the run</span></div>
+</div>
+  <div class="tally">
+    <div class="tile"><b>0<span style="color:var(--faint);font-size:20px"> / 20</span></b><span>20 more graphic designers</span></div><div class="tile"><b>0<span style="color:var(--faint);font-size:20px"> / 25</span></b><span>25 3d and motion styles</span></div><div class="tile"><b>0<span style="color:var(--faint);font-size:20px"> / 20</span></b><span>20 anime visual languages</span></div><div class="tile"><b>0<span style="color:var(--faint);font-size:20px"> / 25</span></b><span>25 from gordon's own life</span></div><div class="tile"><b>0<span style="color:var(--faint);font-size:20px"> / 90</span></b><span>build 90 slides</span></div><div class="tile"><b>0<span style="color:var(--faint);font-size:20px"> / 3</span></b><span>desktop deck, iphone deck, imessage</span></div>
+  </div>
+</div>
+<h2>Phases</h2>
+<ul class="phases"><li class="phase live">
+  <div class="phead"><span class="pname">20 more graphic designers</span>
+    <span class="chip live">running</span></div>
+  <p class="pdetail">Human, global, none repeated from the first twenty</p>
+  <div class="meter"><span style="width:0.0%;background:var(--live)"></span></div>
+  <div class="pfoot"><span>0 of 20</span><span>0%</span></div>
+</li><li class="phase queue">
+  <div class="phead"><span class="pname">25 3D and motion styles</span>
+    <span class="chip queue">queued</span></div>
+  <p class="pdetail">Named human artists and directors, not render presets</p>
+  <div class="meter"><span style="width:0.0%;background:var(--queued)"></span></div>
+  <div class="pfoot"><span>0 of 25</span><span>0%</span></div>
+</li><li class="phase queue">
+  <div class="phead"><span class="pname">20 anime visual languages</span>
+    <span class="chip queue">queued</span></div>
+  <p class="pdetail">Directors and art directors with a signature you can name</p>
+  <div class="meter"><span style="width:0.0%;background:var(--queued)"></span></div>
+  <div class="pfoot"><span>0 of 20</span><span>0%</span></div>
+</li><li class="phase queue">
+  <div class="phead"><span class="pname">25 from Gordon's own life</span>
+    <span class="chip queue">queued</span></div>
+  <p class="pdetail">Raves, soccer, Minecraft, game shows, Winnipeg, Pride, arcades, the things already in his record</p>
+  <div class="meter"><span style="width:0.0%;background:var(--queued)"></span></div>
+  <div class="pfoot"><span>0 of 25</span><span>0%</span></div>
+</li><li class="phase queue">
+  <div class="phead"><span class="pname">Build 90 slides</span>
+    <span class="chip queue">queued</span></div>
+  <p class="pdetail">Each with its own stylesheet, carrying real content from the decks we already made</p>
+  <div class="meter"><span style="width:0.0%;background:var(--queued)"></span></div>
+  <div class="pfoot"><span>0 of 90</span><span>0%</span></div>
+</li><li class="phase queue">
+  <div class="phead"><span class="pname">Desktop deck, iPhone deck, iMessage</span>
+    <span class="chip queue">queued</span></div>
+  <p class="pdetail">Tab through on a laptop, swipe on a phone, and a text with a link that needs no login</p>
+  <div class="meter"><span style="width:0.0%;background:var(--queued)"></span></div>
+  <div class="pfoot"><span>0 of 3</span><span>0%</span></div>
+</li></ul>
+<h2>The design ahead</h2>
+<ul class="ahead"><li><span class="when">Now</span>
+  <div><b>Research, not recall</b><p>Every name gets grounded before it gets a slide. Anyone I cannot verify does not go in.</p></div></li><li><span class="when">Then</span>
+  <div><b>Ninety separate stylesheets</b><p>The moment they share tokens they converge, which is the thing you called out.</p></div></li><li><span class="when">Ship</span>
+  <div><b>A link that opens without a login</b><p>An artifact link needs an account, so the phone build also goes to Pages and gets curled before anything is texted.</p></div></li></ul>
+<div class="notes"><ul><li>You asked for expansive range. 90 new plus the existing 20 is 110 systems on file.</li><li>Same information, ninety different visual languages. The content is already true, so only the seeing changes.</li></ul></div>
+</div>
