@@ -24,11 +24,15 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Archivo:wght@400;600;700&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-html,body{margin:0;height:100%;background:#141414;overflow:hidden}
-.deck{position:fixed;inset:0;display:grid;place-items:center}
-.slide{position:absolute;inset:0;display:none}
-.slide:target{display:block}
-.deck:not(:has(.slide:target)) #s01{display:block}
+html,body{margin:0;min-height:100%;background:#141414}
+html.js,html.js body{height:100%;overflow:hidden}
+.deck{position:relative}
+html.js .deck{position:relative}
+html.js .deck{position:fixed;inset:0}
+/* No JavaScript: the slides stack and the page scrolls. Never blank. */
+.slide{position:relative;display:block;height:66vh;height:66dvh}
+.js .slide{position:absolute;inset:0;height:auto;display:none}
+.js .slide.on{display:block}
 /* centre with the transform, never with grid: an item wider than its container
    is clamped to the start by place-items, which pushed every slide off-screen
    on any window under 1440px. */
@@ -53,27 +57,8 @@ html,body{margin:0;height:100%;background:#141414;overflow:hidden}
 .dot:hover,.dot:focus-visible{opacity:.85}
 .dot i{display:block;width:16px;height:3px;background:#F2EFE9;border-radius:2px}
 .dot b{font-size:8.5px;letter-spacing:.06em;color:#F2EFE9;font-weight:400;margin-top:4px}
-#s01:target ~ .chrome .dot:nth-child(1){opacity:1}
-#s02:target ~ .chrome .dot:nth-child(2){opacity:1}
-#s03:target ~ .chrome .dot:nth-child(3){opacity:1}
-#s04:target ~ .chrome .dot:nth-child(4){opacity:1}
-#s05:target ~ .chrome .dot:nth-child(5){opacity:1}
-#s06:target ~ .chrome .dot:nth-child(6){opacity:1}
-#s07:target ~ .chrome .dot:nth-child(7){opacity:1}
-#s08:target ~ .chrome .dot:nth-child(8){opacity:1}
-#s09:target ~ .chrome .dot:nth-child(9){opacity:1}
-#s10:target ~ .chrome .dot:nth-child(10){opacity:1}
-#s11:target ~ .chrome .dot:nth-child(11){opacity:1}
-#s12:target ~ .chrome .dot:nth-child(12){opacity:1}
-#s13:target ~ .chrome .dot:nth-child(13){opacity:1}
-#s14:target ~ .chrome .dot:nth-child(14){opacity:1}
-#s15:target ~ .chrome .dot:nth-child(15){opacity:1}
-#s16:target ~ .chrome .dot:nth-child(16){opacity:1}
-#s17:target ~ .chrome .dot:nth-child(17){opacity:1}
-#s18:target ~ .chrome .dot:nth-child(18){opacity:1}
-#s19:target ~ .chrome .dot:nth-child(19){opacity:1}
-#s20:target ~ .chrome .dot:nth-child(20){opacity:1}
-.deck:not(:has(.slide:target)) .chrome .dot:first-child{opacity:1}
+.chrome .dot.on{opacity:1}
+
 .arrow{position:fixed;top:0;bottom:56px;width:22%;z-index:8;text-decoration:none;
   display:grid;place-items:center;opacity:0;transition:opacity .2s}
 .arrow:hover,.arrow:focus-visible{opacity:1}
@@ -590,6 +575,7 @@ html,body{margin:0;height:100%;background:#141414;overflow:hidden}
 #s20 > .stage .num{position:absolute;right:68px;bottom:24px;font-family:ui-monospace,monospace;font-size:10px;
  letter-spacing:.2em;color:#8E8480}
 </style>
+<script>document.documentElement.className+=" js"</script>
 <div class="deck">
 <section class="slide" id="s01"><div class="stage"><div class="sheet">
  <div class="rule"></div><div class="grid"><div style="grid-column:1"></div><div style="grid-column:2"></div><div style="grid-column:3"></div><div style="grid-column:4"></div><div style="grid-column:5"></div><div style="grid-column:6"></div><div style="grid-column:7"></div><div style="grid-column:8"></div></div>
@@ -971,7 +957,14 @@ const current = () => {
   const n = m ? parseInt(m[1], 10) : 1;
   return Math.min(N, Math.max(1, n));
 };
+function show(n) {
+  document.querySelectorAll(".slide").forEach((el, i) =>
+    el.classList.toggle("on", i === n - 1));
+  document.querySelectorAll(".chrome .dot").forEach((el, i) =>
+    el.classList.toggle("on", i === n - 1));
+}
 function paint() {
+  show(cur());
   const n = current();
   document.getElementById("prev").setAttribute("href", "#" + id(n > 1 ? n - 1 : N));
   document.getElementById("next").setAttribute("href", "#" + id(n < N ? n + 1 : 1));
@@ -1004,4 +997,5 @@ addEventListener("touchend", e => {
 addEventListener("hashchange", paint);
 addEventListener("resize", fit);
 fit(); paint();
+if (!location.hash) show(1);
 </script>

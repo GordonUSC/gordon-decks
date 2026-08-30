@@ -25,12 +25,15 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Archivo:wght@400;600;700&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-html,body{margin:0;height:100%;background:#101010;overflow:hidden;
+html,body{margin:0;min-height:100%;background:#101010;
   overscroll-behavior:none;-webkit-text-size-adjust:100%}
-.deck{position:fixed;inset:0}
-.slide{position:absolute;inset:0;display:none}
-.slide:target{display:block}
-.deck:not(:has(.slide:target)) #s01{display:block}
+html.js,html.js body{height:100%;overflow:hidden}
+.deck{position:relative}
+html.js .deck{position:fixed;inset:0}
+/* No JavaScript: the slides stack and the page scrolls. Never blank. */
+.slide{position:relative;display:block;height:66vh;height:66dvh}
+.js .slide{position:absolute;inset:0;height:auto;display:none}
+.js .slide.on{display:block}
 .stage{position:absolute;left:50%;top:50%;width:1440px;height:900px;overflow:hidden;
   transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(var(--s,.26));
   transform-origin:center center}
@@ -551,6 +554,7 @@ html,body{margin:0;height:100%;background:#101010;overflow:hidden;
 #s20 > .stage .num{position:absolute;right:68px;bottom:24px;font-family:ui-monospace,monospace;font-size:10px;
  letter-spacing:.2em;color:#8E8480}
 </style>
+<script>document.documentElement.className+=" js"</script>
 <div class="deck">
 <section class="slide" id="s01"><div class="stage"><div class="sheet">
  <div class="rule"></div><div class="grid"><div style="grid-column:1"></div><div style="grid-column:2"></div><div style="grid-column:3"></div><div style="grid-column:4"></div><div style="grid-column:5"></div><div style="grid-column:6"></div><div style="grid-column:7"></div><div style="grid-column:8"></div></div>
@@ -939,7 +943,12 @@ function fit() {
   const t = document.getElementById("turn");
   t.classList.toggle("show", portrait);
 }
+function show(n) {
+  document.querySelectorAll(".slide").forEach((el, i) =>
+    el.classList.toggle("on", i === n - 1));
+}
 function paint() {
+  show(cur());
   const n = cur();
   document.getElementById("prev").setAttribute("href", "#" + id(n > 1 ? n - 1 : N));
   document.getElementById("next").setAttribute("href", "#" + id(n < N ? n + 1 : 1));
@@ -966,4 +975,5 @@ addEventListener("hashchange", paint);
 addEventListener("resize", fit);
 addEventListener("orientationchange", () => setTimeout(fit, 120));
 fit(); paint();
+if (!location.hash) show(1);
 </script>
